@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react'
+import AiCore from './components/AiCore'
+import Intro from './components/Intro'
+import Hero from './components/Hero'
 
 function App() {
   const [theme, setTheme] = useState(
     () => document.documentElement.dataset.theme || 'dark'
   )
+  // loading -> opening -> ready -> entering -> done
+  const [stage, setStage] = useState('loading')
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -14,8 +19,13 @@ function App() {
     }
   }, [theme])
 
+  useEffect(() => {
+    document.body.style.overflow =
+      stage === 'entering' || stage === 'done' ? '' : 'hidden'
+  }, [stage])
+
   return (
-    <main className="page">
+    <>
       <button
         className="theme-toggle"
         onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
@@ -23,10 +33,25 @@ function App() {
       >
         {theme === 'dark' ? 'Light mode' : 'Dark mode'}
       </button>
-      <p className="label">// portfolio //</p>
-      <h1>Kunal Molawade</h1>
-      <p className="muted">Site under construction.</p>
-    </main>
+
+      <AiCore
+        stage={stage}
+        onOpened={() => setStage('ready')}
+        onDocked={() => setStage('done')}
+      />
+
+      {stage !== 'done' && (
+        <Intro
+          stage={stage}
+          onLoaded={() => setStage('opening')}
+          onEnter={() => setStage('entering')}
+        />
+      )}
+
+      <main>
+        <Hero started={stage === 'done'} />
+      </main>
+    </>
   )
 }
 
