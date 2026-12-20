@@ -48,7 +48,6 @@ export default function Hero({ started }) {
     <section className="hero" id="home" ref={root}>
       <div className="hero-bg" />
       <div className="hero-glow hero-glow--a" />
-      <div className="hero-glow hero-glow--b" />
 
       <div className="hero-content">
         <p className="hero-label">// hello, world //</p>
