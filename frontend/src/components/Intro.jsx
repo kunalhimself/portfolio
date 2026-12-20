@@ -2,11 +2,9 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
-export default function Intro({ stage, onLoaded, onEnter }) {
+export default function Intro({ stage, onEnter }) {
   const root = useRef(null)
   const loaderRef = useRef(null)
-  const barRef = useRef(null)
-  const countRef = useRef(null)
   const actionsRef = useRef(null)
 
   useGSAP(
@@ -14,33 +12,20 @@ export default function Intro({ stage, onLoaded, onEnter }) {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
       if (stage === 'loading') {
-        const duration = reduce ? 0.01 : 2.2
-        const counter = { value: 0 }
-        gsap
-          .timeline({ onComplete: onLoaded })
-          .to(
-            counter,
-            {
-              value: 100,
-              duration,
-              ease: 'power2.inOut',
-              onUpdate: () => {
-                if (countRef.current) {
-                  countRef.current.textContent = Math.round(counter.value) + '%'
-                }
-              },
-            },
-            0
-          )
-          .to(barRef.current, { scaleX: 1, duration, ease: 'power2.inOut' }, 0)
-          .to(loaderRef.current, { autoAlpha: 0, duration: 0.4 }, '+=0.2')
+        gsap.fromTo(
+          loaderRef.current,
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: reduce ? 0.01 : 0.8, delay: reduce ? 0 : 0.3 }
+        )
       }
 
       if (stage === 'ready') {
+        // the loading text hands its place to the Enter button
+        gsap.to(loaderRef.current, { autoAlpha: 0, duration: 0.3 })
         gsap.fromTo(
           actionsRef.current,
-          { autoAlpha: 0, y: 12 },
-          { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' }
+          { autoAlpha: 0, y: 10 },
+          { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.25, ease: 'power3.out' }
         )
       }
 
@@ -61,15 +46,9 @@ export default function Intro({ stage, onLoaded, onEnter }) {
       <div className="intro-slot">
         <div className="intro-loader" ref={loaderRef}>
           <p className="intro-text">Initializing portfolio...</p>
-          <div className="intro-bar">
-            <div className="intro-bar-fill" ref={barRef} />
-          </div>
-          <p className="intro-count" ref={countRef}>
-            0%
-          </p>
         </div>
         <div className="intro-actions" ref={actionsRef}>
-          <button className="btn btn--ghost" onClick={handleEnter}>
+          <button className="btn btn--rect" onClick={handleEnter}>
             Enter
           </button>
         </div>

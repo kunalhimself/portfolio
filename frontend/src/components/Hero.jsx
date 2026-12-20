@@ -1,10 +1,12 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
+import AskButton from './AskButton'
+import { ASK_ITEMS } from '../data/askData'
 
 const NAME = 'Kunal Molawade'
 
-export default function Hero({ started }) {
+export default function Hero({ started, onAsk }) {
   const root = useRef(null)
 
   useGSAP(
@@ -36,6 +38,12 @@ export default function Hero({ started }) {
         )
         .fromTo(
           '.hero-actions',
+          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 1, y: 0, duration: 0.6 },
+          '-=0.3'
+        )
+        .fromTo(
+          '.hero-ask',
           { autoAlpha: 0, y: 16 },
           { autoAlpha: 1, y: 0, duration: 0.6 },
           '-=0.3'
@@ -78,6 +86,13 @@ export default function Hero({ started }) {
           <a className="btn btn--ghost" href="#contact">
             Contact Me
           </a>
+        </div>
+
+        <div className="hero-ask">
+          <AskButton
+            question={ASK_ITEMS.build.question}
+            onClick={() => onAsk('build')}
+          />
         </div>
       </div>
     </section>

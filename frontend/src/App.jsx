@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import AiCore from './components/AiCore'
 import Intro from './components/Intro'
 import Hero from './components/Hero'
+import { ASK_ITEMS } from './data/askData'
 
 function App() {
   const [theme, setTheme] = useState(
@@ -9,6 +10,11 @@ function App() {
   )
   // loading -> opening -> ready -> entering -> done
   const [stage, setStage] = useState('loading')
+  const [ask, setAsk] = useState({ open: false, item: null, nonce: 0 })
+
+  const openAsk = (id) =>
+    setAsk((a) => ({ open: true, item: ASK_ITEMS[id], nonce: a.nonce + 1 }))
+  const closeAsk = () => setAsk((a) => ({ ...a, open: false }))
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -24,6 +30,15 @@ function App() {
       stage === 'entering' || stage === 'done' ? '' : 'hidden'
   }, [stage])
 
+  useEffect(() => {
+    if (!ask.open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') setAsk((a) => ({ ...a, open: false }))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [ask.open])
+
   return (
     <>
       <button
@@ -36,20 +51,19 @@ function App() {
 
       <AiCore
         stage={stage}
+        onLoaded={() => setStage('opening')}
         onOpened={() => setStage('ready')}
         onDocked={() => setStage('done')}
+        ask={ask}
+        onCloseAsk={closeAsk}
       />
 
       {stage !== 'done' && (
-        <Intro
-          stage={stage}
-          onLoaded={() => setStage('opening')}
-          onEnter={() => setStage('entering')}
-        />
+        <Intro stage={stage} onEnter={() => setStage('entering')} />
       )}
 
       <main>
-        <Hero started={stage === 'done'} />
+        <Hero started={stage === 'done'} onAsk={openAsk} />
       </main>
     </>
   )
