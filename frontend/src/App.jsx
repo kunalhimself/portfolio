@@ -1,8 +1,16 @@
 import { useEffect, useState } from 'react'
 import AiCore from './components/AiCore'
 import Intro from './components/Intro'
+import Nav from './components/Nav'
 import Hero from './components/Hero'
+import About from './components/About'
 import { ASK_ITEMS } from './data/askData'
+import {
+  startSmoothScroll,
+  stopSmoothScroll,
+  getLenis,
+  refreshScroll,
+} from './lib/smoothScroll'
 
 function App() {
   const [theme, setTheme] = useState(
@@ -25,9 +33,22 @@ function App() {
     }
   }, [theme])
 
+  // smooth scrolling lives for as long as the app does
   useEffect(() => {
-    document.body.style.overflow =
-      stage === 'entering' || stage === 'done' ? '' : 'hidden'
+    startSmoothScroll()
+    return () => stopSmoothScroll()
+  }, [])
+
+  // no scrolling during the intro; afterwards re-measure the page
+  useEffect(() => {
+    const scrollable = stage === 'entering' || stage === 'done'
+    document.body.style.overflow = scrollable ? '' : 'hidden'
+    const lenis = getLenis()
+    if (lenis) {
+      if (scrollable) lenis.start()
+      else lenis.stop()
+    }
+    if (scrollable) requestAnimationFrame(() => refreshScroll())
   }, [stage])
 
   useEffect(() => {
@@ -39,6 +60,19 @@ function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [ask.open])
 
+    // scrolling to another section closes the panel again
+  useEffect(() => {
+    if (!ask.open) return
+    const startY = window.scrollY
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 80) {
+        setAsk((a) => ({ ...a, open: false }))
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [ask.open])
+
   return (
     <>
       <button
@@ -48,6 +82,8 @@ function App() {
       >
         {theme === 'dark' ? 'Light mode' : 'Dark mode'}
       </button>
+
+      <Nav show={stage === 'done'} />
 
       <AiCore
         stage={stage}
@@ -64,6 +100,7 @@ function App() {
 
       <main>
         <Hero started={stage === 'done'} onAsk={openAsk} />
+        <About onAsk={openAsk} />
       </main>
     </>
   )

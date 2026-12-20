@@ -577,3 +577,213 @@ body {
     letter-spacing: 0;
   }
 }
+
+
+/* ---------- Navigation ---------- */
+:root {
+  --bg-2: #181818;
+}
+[data-theme='light'] {
+  --bg-2: #e2e2e2;
+}
+
+.brand {
+  position: fixed;
+  top: 1.35rem;
+  left: 1.25rem;
+  z-index: 140;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s, color 0.25s ease;
+}
+.brand:hover {
+  color: var(--accent);
+}
+.nav {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  z-index: 140;
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elev) 72%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+.brand.is-visible,
+.nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease 0.2s, color 0.25s ease;
+}
+.nav a {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--muted);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.nav a:hover {
+  color: var(--text);
+}
+.nav a.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+@media (max-width: 720px) {
+  .nav {
+    top: 3.5rem;
+    max-width: calc(100vw - 2rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* soft fade behind the top bar so scrolling text never collides with it */
+.top-fade {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 130;
+  height: 5rem;
+  background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.top-fade.is-visible {
+  opacity: 1;
+}
+@media (max-width: 720px) {
+  .top-fade {
+    height: 7.5rem;
+  }
+}
+
+/* ---------- About ---------- */
+.about {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 14vh, 9rem) 1.25rem
+  max(clamp(5rem, 12vh, 8rem), calc(var(--core-dock) + 4rem));
+  background: linear-gradient(to bottom, var(--bg), var(--bg-2) 22%);
+}
+.about-orb {
+  position: absolute;
+  top: 25%;
+  right: -10rem;
+  width: 30rem;
+  height: 30rem;
+  border-radius: 50%;
+  background: var(--accent);
+  filter: blur(110px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+.about-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.chapter {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+.about-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+.about-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+.about-line-inner {
+  display: block;
+}
+.about-text {
+  max-width: 46rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  line-height: 1.75;
+}
+.facts {
+  width: 100%;
+  max-width: 52rem;
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 560px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+.fact {
+  padding: 1.6rem 1.5rem;
+  border-radius: 4px;
+  background: var(--ask-bg);
+  transition: background-color 0.3s ease, translate 0.3s ease;
+}
+.fact:hover {
+  translate: 0 -4px;
+  background: color-mix(in srgb, var(--text) 10%, var(--ask-bg));
+}
+.fact-value {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.fact:hover .fact-value {
+  color: var(--accent);
+}
+.fact-unit {
+  font-size: 0.5em;
+  letter-spacing: 0.06em;
+}
+.fact-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}

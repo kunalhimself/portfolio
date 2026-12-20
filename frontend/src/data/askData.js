@@ -4,6 +4,12 @@ export const ASK_ITEMS = {
         answer:
       "I'm a Computer Science graduate who works with Python, machine learning and LLM-based tools. I build software and test it, train and evaluate models, connect REST APIs between backends and frontends, and use AI-assisted workflows to ship features faster.",
   },
+  background: {
+    question: "What's your background?",
+    answer:
+      "I'm a Computer Science graduate with a B.Tech in Computer Science and Engineering, after a diploma in Computer Engineering. I worked as a Web Development Trainee at Ecera System LLC from June to December 2025, and completed a virtual Android Developer internship with Google for Developers from October to December 2024.",
+  },
+
   project: {
     question: "What's your most hands-on AI project?",
     answer:

@@ -54,7 +54,7 @@ function AskContent({ item, onClose }) {
         Close
       </button>
       <div className="ask-spacer" />
-      <div className="ask-scroll" ref={scrollRef}>
+      <div className="ask-scroll" ref={scrollRef} data-lenis-prevent>
         <p className="ask-bubble">{item.question}</p>
         <p className="ask-answer">
           {words.slice(0, count).map((w, i) => (
