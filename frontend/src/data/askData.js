@@ -20,4 +20,10 @@ export const ASK_ITEMS = {
     answer:
       "I want to build and test AI agents, tool integrations and evaluation workflows as part of an engineering team. I'm currently learning LangChain, LangGraph, MCP and RAG.",
   },
+
+    learning: {
+    question: 'What are you learning right now?',
+    answer:
+      "I'm learning LangChain and LangGraph, MCP (Model Context Protocol), RAG and vector databases, along with pytest and CI pipelines for testing and shipping what I build.",
+  },
 }

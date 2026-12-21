@@ -4,6 +4,9 @@ import Intro from './components/Intro'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import Experience from './components/Experience'
 import { ASK_ITEMS } from './data/askData'
 import {
   startSmoothScroll,
@@ -101,6 +104,9 @@ function App() {
       <main>
         <Hero started={stage === 'done'} onAsk={openAsk} />
         <About onAsk={openAsk} />
+        <Skills onAsk={openAsk} />
+        <Projects />
+        <Experience />
       </main>
     </>
   )
