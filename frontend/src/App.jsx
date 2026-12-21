@@ -7,6 +7,8 @@ import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
+import Education from './components/Education'
+import Contact from './components/Contact'
 import { ASK_ITEMS } from './data/askData'
 import {
   startSmoothScroll,
@@ -63,7 +65,7 @@ function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [ask.open])
 
-    // scrolling to another section closes the panel again
+  // scrolling to another section closes the panel again
   useEffect(() => {
     if (!ask.open) return
     const startY = window.scrollY
@@ -105,8 +107,10 @@ function App() {
         <Hero started={stage === 'done'} onAsk={openAsk} />
         <About onAsk={openAsk} />
         <Skills onAsk={openAsk} />
-        <Projects />
-        <Experience />
+        <Projects onAsk={openAsk} />
+        <Experience onAsk={openAsk} />
+        <Education />
+        <Contact onAsk={openAsk} />
       </main>
     </>
   )

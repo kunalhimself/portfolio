@@ -1,4 +1,6 @@
 import { useRef } from 'react'
+import AskButton from './AskButton'
+import { ASK_ITEMS } from '../data/askData'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -6,7 +8,7 @@ import { EXPERIENCE_LINES, EXPERIENCE } from '../data/experienceData'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-export default function Experience() {
+export default function Experience({ onAsk }) {
   const root = useRef(null)
 
   useGSAP(
@@ -99,6 +101,12 @@ export default function Experience() {
               </ul>
             </article>
           ))}
+        </div>
+        <div className="section-ask">
+          <AskButton
+            question={ASK_ITEMS.ecera.question}
+            onClick={() => onAsk('ecera')}
+          />
         </div>
       </div>
     </section>

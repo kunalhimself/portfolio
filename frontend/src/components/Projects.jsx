@@ -1,4 +1,6 @@
 import { useRef } from 'react'
+import AskButton from './AskButton'
+import { ASK_ITEMS } from '../data/askData'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -6,7 +8,7 @@ import { PROJECTS_LINES, PROJECTS } from '../data/projectsData'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-export default function Projects() {
+export default function Projects({ onAsk }) {
   const root = useRef(null)
 
   useGSAP(
@@ -90,6 +92,12 @@ export default function Projects() {
               )}
             </article>
           ))}
+        </div>
+        <div className="section-ask">
+          <AskButton
+            question={ASK_ITEMS.project.question}
+            onClick={() => onAsk('project')}
+          />
         </div>
       </div>
     </section>

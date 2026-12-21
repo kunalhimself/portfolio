@@ -1216,11 +1216,276 @@ body {
   color: var(--accent);
 }
 
-/* phones: tighter menu so all five links fit */
+/* phones: tighter menu so all links fit */
 @media (max-width: 560px) {
-  .nav a {
-    padding: 0.45rem 0.5rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.04em;
+  .nav {
+    gap: 0;
   }
+  .nav a {
+    padding: 0.45rem 0.3rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* ---------- Education ---------- */
+.education {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 12vh, 8rem) 1.25rem
+    max(clamp(5rem, 12vh, 8rem), calc(var(--core-dock) + 4rem));
+  background: linear-gradient(to bottom, var(--bg-2), var(--bg) 30%);
+}
+.cert-heading {
+  margin: 2rem 0 0;
+}
+.cert-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  max-width: 46rem;
+}
+.cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.2rem 3rem 1.2rem 1.4rem;
+  border-radius: 6px;
+  background: var(--ask-bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.cert-name {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.cert-issuer {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.cert-arrow {
+  position: absolute;
+  right: 1.2rem;
+  top: 1.1rem;
+  color: var(--accent);
+  font-size: 1.1rem;
+  transition: color 0.3s ease, translate 0.3s ease;
+}
+.cert:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.cert:hover .cert-issuer,
+.cert:hover .cert-arrow {
+  color: #fff;
+}
+.cert:hover .cert-arrow {
+  translate: 3px -3px;
+}
+
+/* ---------- Education: climbing steps ---------- */
+.edu-path {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  perspective: 1200px;
+  align-items: end;
+  padding-bottom: 4.5rem;
+}
+.edu-col {
+  display: flex;
+  flex-direction: column;
+}
+/* the first step sits lower, so the two cards climb from left to right */
+.edu-col:first-child {
+  translate: 0 4.5rem;
+}
+.edu-year {
+  display: block;
+  margin-bottom: -1.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--text) 25%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.edu-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: 6px;
+  background: var(--ask-bg);
+  border-top: 2px solid var(--accent);
+}
+.edu-progress {
+  position: relative;
+  height: 2px;
+  margin-top: 1rem;
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+}
+.edu-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+}
+.edu-progress-fill::after {
+  content: '';
+  position: absolute;
+  right: -5px;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+@media (max-width: 760px) {
+  .edu-path {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-bottom: 0;
+  }
+  .edu-col:first-child {
+    translate: none;
+  }
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 12vh, 8rem) 1.25rem
+    max(clamp(6rem, 14vh, 9rem), calc(var(--core-dock) + 4rem));
+  background: linear-gradient(to bottom, var(--bg), var(--bg-2));
+}
+.contact-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.contact-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.contact-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+.contact-line-inner {
+  display: block;
+}
+.contact-text {
+  margin: 0 0 1.5rem;
+  max-width: 34rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.contact-list {
+  display: flex;
+  flex-direction: column;
+}
+.contact-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+  isolation: isolate;
+}
+.contact-row:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+}
+.contact-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--text) 16%, transparent);
+}
+/* orange fill wipes in from the left on hover */
+.contact-row::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.contact-row:hover::before,
+.contact-row:focus-visible::before {
+  transform: scaleX(1);
+}
+.contact-row:hover,
+.contact-row:focus-visible {
+  color: #fff;
+  outline: none;
+}
+.contact-label {
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.contact-row:hover .contact-label,
+.contact-row:focus-visible .contact-label {
+  color: #fff;
+}
+.contact-value {
+  font-size: clamp(0.85rem, 2.4vw, 1.4rem);
+  overflow-wrap: anywhere;
+  transition: translate 0.4s ease;
+}
+.contact-row:hover .contact-value {
+  translate: 0.8rem 0;
+}
+.contact-arrow {
+  font-size: 1.4rem;
+  transition: translate 0.4s ease;
+}
+.contact-row:hover .contact-arrow {
+  translate: 4px -4px;
+}
+
+@media (max-width: 560px) {
+  .contact-row {
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+    padding: 1.2rem 0.3rem;
+  }
+  .contact-label {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Ask button at the end of a section */
+.section-ask {
+  align-self: flex-start;
+  margin-top: 1.5rem;
 }

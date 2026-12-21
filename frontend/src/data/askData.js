@@ -7,7 +7,7 @@ export const ASK_ITEMS = {
   background: {
     question: "What's your background?",
     answer:
-      "I'm a Computer Science graduate with a B.Tech in Computer Science and Engineering, after a diploma in Computer Engineering. I worked as a Web Development Trainee at Ecera System LLC from June to December 2025, and completed a virtual Android Developer internship with Google for Developers from October to December 2024.",
+      "I'm a Computer Science graduate with a B.Tech in Computer Science and Engineering, after a diploma in Computer Engineering. I worked as a Web Development Trainee at Ecera System LLC from June to December 2025, mainly on the MatroMatch platform.",
   },
 
   project: {
@@ -15,10 +15,16 @@ export const ASK_ITEMS = {
     answer:
       'Intelligent Agricultural Surveillance. I trained and evaluated an image classification model in Python that tells humans from animals, built the pipeline from dataset preparation to deployment on IoT hardware, and analysed its errors to improve real-time alert accuracy.',
   },
-  work: {
+    work: {
     question: 'What kind of work are you looking for?',
     answer:
-      "I want to build and test AI agents, tool integrations and evaluation workflows as part of an engineering team. I'm currently learning LangChain, LangGraph, MCP and RAG.",
+      "I'm looking for roles as a software developer, software tester, or in AI project automation. I want to join an engineering team where I can build and test software, connect APIs, and use AI to automate workflows and speed up delivery.",
+  },
+
+    ecera: {
+    question: 'What did you do at Ecera?',
+    answer:
+      'As a Web Development Trainee at Ecera System LLC I worked on several projects, mainly MatroMatch. I built frontend features in React.js and backend features in Node.js, added admin filters and subscription plans, integrated Razorpay payments, and built user-side match filters.',
   },
 
     learning: {
