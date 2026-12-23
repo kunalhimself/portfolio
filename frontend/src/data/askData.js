@@ -13,12 +13,12 @@ export const ASK_ITEMS = {
   project: {
     question: "What's your most hands-on AI project?",
     answer:
-      'Intelligent Agricultural Surveillance. I trained and evaluated an image classification model in Python that tells humans from animals, built the pipeline from dataset preparation to deployment on IoT hardware, and analysed its errors to improve real-time alert accuracy.',
+      'Intelligent Agricultural Surveillance. It is a real-time intrusion detection system for farms that processes camera feeds with the YOLO object-detection API and delivers alerts within 1.2 to 1.4 seconds. I also built a physical prototype alongside the software.',
   },
-    work: {
+  work: {
     question: 'What kind of work are you looking for?',
     answer:
-      "I'm looking for roles as a software developer, software tester, or in AI project automation. I want to join an engineering team where I can build and test software, connect APIs, and use AI to automate workflows and speed up delivery.",
+      "I'm looking for roles as a software developer, software tester, or in AI project automation. I want to join an engineering team where I can build and test software, connect APIs, and use AI to automate workflows and speed up delivery. I'm an immediate joiner, open to full-time and internship roles.",
   },
 
     ecera: {

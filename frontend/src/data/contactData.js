@@ -1,9 +1,9 @@
 export const CONTACT_LINES = ["Let's", 'work together']
 
 export const CONTACT_TEXT =
-  "I'm open to AI and software engineering roles. The best way to reach me is by email or LinkedIn."
+  "I'm an immediate joiner, open to full-time and internship roles in software development, testing, AI automation and GenAI. The best way to reach me is by email or LinkedIn."
 
-export const CONTACT_LINKS = [
+  export const CONTACT_LINKS = [
   {
     label: 'Email',
     value: 'kunalmolawade33@gmail.com',

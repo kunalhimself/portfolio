@@ -1,13 +1,16 @@
 import {
   siPython,
   siJavascript,
+  siReact,
+  siNodedotjs,
+  siExpress,
+  siPostgresql,
+  siMongodb,
   siFlask,
   siFastapi,
-  siOpenjdk,
   siGit,
   siGithub,
   siPostman,
-  siLinux,
 } from 'simple-icons'
 
 // simple generic database icon (drawn here, no licence needed)
@@ -26,6 +29,7 @@ export const ORBITS = [
       { name: 'Python', icon: siPython },
       { name: 'JavaScript', icon: siJavascript },
       { name: 'Java', image: '/logos/java.png' },
+      { name: 'SQL', icon: DATABASE_ICON },
     ],
   },
   {
@@ -33,10 +37,11 @@ export const ORBITS = [
     seconds: 54,
     reverse: true,
     items: [
-      { name: 'SQL', icon: DATABASE_ICON },
+      { name: 'React.js', icon: siReact },
+      { name: 'Node.js', icon: siNodedotjs },
+      { name: 'Express.js', icon: siExpress },
       { name: 'Flask', icon: siFlask },
       { name: 'FastAPI', icon: siFastapi },
-      { name: 'Postman', icon: siPostman },
     ],
   },
   {
@@ -44,9 +49,11 @@ export const ORBITS = [
     seconds: 72,
     reverse: false,
     items: [
+      { name: 'PostgreSQL', icon: siPostgresql },
+      { name: 'MongoDB', icon: siMongodb },
+      { name: 'Postman', icon: siPostman },
       { name: 'Git', icon: siGit },
       { name: 'GitHub', icon: siGithub },
-      { name: 'Linux', icon: siLinux },
     ],
   },
 ]
@@ -57,21 +64,29 @@ export const CHIP_GROUPS = [
     items: [
       'LLMs',
       'Prompt Engineering',
-      'AI-Assisted Development',
+      'AI-Assisted Development (Copilot, ChatGPT, Claude)',
+      'YOLO API (Computer Vision)',
       'Machine Learning Fundamentals',
       'Model Training and Evaluation',
       'Error Analysis',
     ],
   },
   {
-    title: 'Currently learning',
+    title: 'Testing and quality',
     items: [
-      'LangChain / LangGraph',
-      'MCP (Model Context Protocol)',
-      'RAG',
-      'Vector Databases',
-      'pytest',
-      'CI Pipelines',
+      'Manual Testing',
+      'API Testing (Postman)',
+      'Defect Reporting',
+      'Debugging',
+    ],
+  },
+  {
+    title: 'Concepts and practices',
+    items: [
+      'Agile Methodology',
+      'Data Structures and Algorithms',
+      'Object-Oriented Programming',
+      'REST APIs',
     ],
   },
 ]

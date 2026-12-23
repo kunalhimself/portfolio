@@ -1489,3 +1489,56 @@ body {
   align-self: flex-start;
   margin-top: 1.5rem;
 }
+
+.cert-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.edu-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  max-width: 46rem;
+  margin-top: 2rem;
+}
+.edu-extra-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.edu-extra-block .chip-title {
+  margin: 0 0 0.4rem;
+}
+.edu-extra-title {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.edu-langs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.edu-langs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+/* certificate without a link: no hover colour, no pointer */
+.cert--static,
+.cert--static:hover {
+  background: var(--ask-bg);
+  color: var(--text);
+  cursor: default;
+}
+.cert--static:hover .cert-issuer {
+  color: var(--muted);
+}

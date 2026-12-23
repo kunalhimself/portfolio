@@ -6,6 +6,8 @@ import {
   EDUCATION_LINES,
   EDUCATION,
   CERTIFICATIONS,
+  ACHIEVEMENT,
+  LANGUAGES,
 } from '../data/educationData'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -88,7 +90,18 @@ export default function Education() {
           'top 75%'
         )
       })
-
+      playOnce(
+        gsap.from('.edu-rise', {
+          autoAlpha: 0,
+          y: 30,
+          duration: 0.8,
+          ease: 'power3.out',
+          stagger: 0.15,
+          paused: true,
+        }),
+        '.edu-extra',
+        'top 90%'
+      )
       playOnce(
         gsap.from('.cert', {
           autoAlpha: 0,
@@ -139,7 +152,21 @@ export default function Education() {
 
         <p className="chip-title cert-heading">Certifications</p>
         <div className="cert-list">
-          {CERTIFICATIONS.map((c) => (
+                  {CERTIFICATIONS.map((c) => {
+          const body = (
+            <>
+              <span className="cert-name">{c.name}</span>
+              <span className="cert-issuer">
+                {c.issuer} · {c.date}
+              </span>
+              <span className="cert-note">{c.note}</span>
+              {c.href && (
+                <span className="cert-arrow" aria-hidden="true">↗</span>
+              )}
+            </>
+          )
+          // no link given: show it as a plain card that does not open anything
+          return c.href ? (
             <a
               className="cert"
               key={c.name}
@@ -147,11 +174,34 @@ export default function Education() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="cert-name">{c.name}</span>
-              <span className="cert-issuer">{c.issuer}</span>
-              <span className="cert-arrow" aria-hidden="true">↗</span>
+              {body}
             </a>
-          ))}
+          ) : (
+            <div className="cert cert--static" key={c.name}>
+              {body}
+            </div>
+          )
+        })}
+        
+        </div>
+          <div className="edu-extra">
+          <div className="edu-extra-block edu-rise">
+            <p className="chip-title">Achievement</p>
+            <p className="edu-extra-title">{ACHIEVEMENT.title}</p>
+            <p className="cert-issuer">{ACHIEVEMENT.place}</p>
+            <p className="cert-note">{ACHIEVEMENT.text}</p>
+          </div>
+          <div className="edu-extra-block edu-rise">
+            <p className="chip-title">Languages</p>
+            <ul className="edu-langs">
+              {LANGUAGES.map((l) => (
+                <li key={l.name}>
+                  <span>{l.name}</span>
+                  <span className="cert-issuer">{l.level}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
